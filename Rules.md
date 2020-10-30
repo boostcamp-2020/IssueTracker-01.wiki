@@ -19,6 +19,7 @@
 2. Develop : 개발버전의 소스가 들어있는 branch 일반적으로 Master branch에 병합하기 전 최종 개발버전의 소스가 들어있다.
 3. Feature : 기능 개발을 위한 브랜치. 개발이 완료되면 develop와 병합하여 다른 사람들과 공유.
 4. Hotfix : Master branch의 오류사항을 수정하는 branch Feature > Develop > Master의 병합순이 아니라 Master에서 급하게 수정해야하는 경우에 사용. Master에서 직접 branch를 분기하여 생성하며 수정 후 Develop가 아닌 Master에 병합하여 배포한다.
+Hotfix는 Hotfix Label을 붙여 Pull Request를 요청하고, 각 분야(웹 또는 iOS) 팀원들만 댓글을 남기면 Merge 할 수 있도록 한다.
 
 ![](https://i.imgur.com/hTZx1Cn.png)
 
@@ -63,4 +64,4 @@ body
 ---
 # 수정사항
 201027 - 코딩컨벤션, 커밋컨벤션 추가, 최소 1분전에 모이기! 룰 추가  
-201030 - iOS 코딩 컨벤션 추가
+201030 - iOS 코딩 컨벤션 추가, 브랜치 Hotfix 규칙 수정
