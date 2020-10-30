@@ -25,6 +25,7 @@
 # 코딩 컨벤션
 
 ## iOS
+* GitHub Swift Style Guide에 따른 [SwiftLint](https://github.com/realm/SwiftLint) 사용
 
 ## 웹
 
@@ -61,4 +62,5 @@ body
 
 ---
 # 수정사항
-201027 - 코딩컨벤션, 커밋컨벤션 추가, 최소 1분전에 모이기! 룰 추가
+201027 - 코딩컨벤션, 커밋컨벤션 추가, 최소 1분전에 모이기! 룰 추가  
+201030 - iOS 코딩 컨벤션 추가
