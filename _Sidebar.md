@@ -7,6 +7,9 @@
 * [Git Rules](https://github.com/boostcamp-2020/IssueTracker-01/wiki/Git-Rules)
 * [코딩 컨벤션](https://github.com/boostcamp-2020/IssueTracker-01/wiki/%EC%BD%94%EB%94%A9-%EC%BB%A8%EB%B2%A4%EC%85%98)
 ---
+🗒 **스프린트 계획** 🗒
+* [1주차 스프린트 계획](https://github.com/boostcamp-2020/IssueTracker-01/wiki/2%EC%A3%BC%EC%B0%A8-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%EA%B3%84%ED%9A%8D)
+---
 🙋‍♂️ **데일리 스크럼** 🙋‍♀️
 * [1주차 데일리 스크럼](https://github.com/boostcamp-2020/IssueTracker-01/wiki/1%EC%A3%BC%EC%B0%A8-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC)
 ---
