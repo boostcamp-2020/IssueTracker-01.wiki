@@ -363,14 +363,14 @@ GET /api/milestone
 
 | Name           | Type   | Description     |
 | -------------- | ------ | --------------- |
-| milestoneTitle | STRING | 마일스톤 제목   |
+| title          | STRING | 마일스톤 제목   |
 | dueDate        | STRING | 마일스톤 완료일 |
 
 ```json=
 {
     [
         {
-            "milestoneTitle": "마일스톤 제목",
+            "title": "마일스톤 제목",
             "dueDate": "마일스톤 완료일",
         },
     ]
@@ -385,7 +385,7 @@ GET /api/milestone
 ##### URL
 
 ```
-GET /api/milestone/detail
+GET /api/milestone/detail/:milestoneId
 ```
 
 #### RESPONSE
@@ -394,7 +394,7 @@ GET /api/milestone/detail
 
 | Name           | Type    | Description        |
 | -------------- | ------- | ------------------ |
-| milestoneTitle | STRING  | 마일스톤 제목      |
+| title          | STRING  | 마일스톤 제목      |
 | dueDate        | STRING  | 마일스톤 완료일    |
 | description    | STRING  | 마일스톤 설명      |
 | openIssues     | INTEGER | 오픈 이슈의 개수   |
