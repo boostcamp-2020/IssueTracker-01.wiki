@@ -404,7 +404,7 @@ GET /api/milestone/detail
 {
     [
         {
-            "milestoneTitle": "마일스톤 제목",
+            "title": "마일스톤 제목",
             "dueDate": "마일스톤 완료일",
             "description": "레이블 설명",
             "openIssues": 0,
@@ -428,13 +428,13 @@ POST /api/milestone
 
 | Name           | Type    | Description     | Required |
 | -------------- | ------- | --------------- | :------: |
-| milestoneTitle | INTEGER | 마일스톤 제목   |    O     |
+| title          | STRING  | 마일스톤 제목   |    O     |
 | dueDate        | STRING  | 마일스톤 완료일 |    X     |
 | description    | STRING  | 마일스톤 설명   |    X     |
 
 ```json=
 {
-  "milestoneTitle": "마일스톤 제목",
+  "title": "마일스톤 제목",
   "dueDate": "마일스톤 완료일",
   "description": "마일스톤 설명"
 }
