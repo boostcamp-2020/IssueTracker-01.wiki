@@ -385,7 +385,7 @@ GET /api/milestone
 ##### URL
 
 ```
-GET /api/milestone/detail/:milestoneId
+GET /api/milestone/detail
 ```
 
 #### RESPONSE
