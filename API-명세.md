@@ -146,11 +146,11 @@ POST /api/issue
 
 | Name   | Type    | Description        |
 | ------ | ------- | ------------------ |
-| status | INTEGER | 성공 200, 실패 500 |
+| status | INTEGER | 성공 200, 실패 400 |
 
 ```json=
 SUCCESS { "code" : 200, "message" : "Success" }
-FAIL { "code" : 500, "message" : "Fail" }
+FAIL { "code" : 400, "message" : error.message }
 ```
 
 ### 수정
@@ -187,11 +187,11 @@ DELETE /api/issue/:id
 
 | Name   | Type    | Description        |
 | ------ | ------- | ------------------ |
-| status | INTEGER | 성공 200, 실패 500 |
+| status | INTEGER | 성공 200, 실패 400 |
 
 ```json=
 SUCCESS { "code" : 200, "message" : "Success" }
-FAIL { "code" : 500, "message" : "Fail" }
+FAIL { "code" : 400, "message" : error.message }
 ```
 
 ---
@@ -262,11 +262,11 @@ POST /api/label
 
 | Name   | Type    | Description        |
 | ------ | ------- | ------------------ |
-| status | INTEGER | 성공 200, 실패 500 |
+| status | INTEGER | 성공 200, 실패 400 |
 
 ```json=
 SUCCESS { "code" : 200, "message" : "Success" }
-FAIL { "code" : 500, "message" : "Fail" }
+FAIL { "code" : 400, "message" : error.message }
 ```
 
 ### 수정
@@ -301,11 +301,11 @@ UPDATE /api/label
 
 | Name   | Type    | Description        |
 | ------ | ------- | ------------------ |
-| status | INTEGER | 성공 200, 실패 500 |
+| status | INTEGER | 성공 200, 실패 400 |
 
 ```json=
 SUCCESS { "code" : 200, "message" : "Success" }
-FAIL { "code" : 500, "message" : "Fail" }
+FAIL { "code" : 400, "message" : error.message }
 ```
 
 ### 삭제
@@ -336,11 +336,11 @@ DELETE /api/label
 
 | Name   | Type    | Description        |
 | ------ | ------- | ------------------ |
-| status | INTEGER | 성공 200, 실패 500 |
+| status | INTEGER | 성공 200, 실패 400 |
 
 ```json=
 SUCCESS { "code" : 200, "message" : "Success" }
-FAIL { "code" : 500, "message" : "Fail" }
+FAIL { "code" : 400, "message" : error.message }
 ```
 
 ---
@@ -446,11 +446,11 @@ POST /api/milestone
 
 | Name   | Type    | Description        |
 | ------ | ------- | ------------------ |
-| status | INTEGER | 성공 200, 실패 500 |
+| status | INTEGER | 성공 200, 실패 400 |
 
 ```json=
 SUCCESS { "code" : 200, "message" : "Success" }
-FAIL { "code" : 500, "message" : "Fail" }
+FAIL { "code" : 400, "message" : error.message }
 ```
 
 ### 수정
@@ -485,11 +485,11 @@ UPDATE /api/milestone/:id
 
 | Name   | Type    | Description        |
 | ------ | ------- | ------------------ |
-| status | INTEGER | 성공 200, 실패 500 |
+| status | INTEGER | 성공 200, 실패 400 |
 
 ```json=
 SUCCESS { "code" : 200, "message" : "Success" }
-FAIL { "code" : 500, "message" : "Fail" }
+FAIL { "code" : 400, "message" : error.message }
 ```
 
 ### 삭제
@@ -508,11 +508,11 @@ DELETE /api/milestone/:id
 
 | Name   | Type    | Description        |
 | ------ | ------- | ------------------ |
-| status | INTEGER | 성공 200, 실패 500 |
+| status | INTEGER | 성공 200, 실패 400 |
 
 ```json=
 SUCCESS { "code" : 200, "message" : "Success" }
-FAIL { "code" : 500, "message" : "Fail" }
+FAIL { "code" : 400, "message" : error.message }
 ```
 
 ---
@@ -579,11 +579,11 @@ POST /api/comment/:issueId
 
 | Name   | Type    | Description        |
 | ------ | ------- | ------------------ |
-| status | INTEGER | 성공 200, 실패 500 |
+| status | INTEGER | 성공 200, 실패 400 |
 
 ```json=
 SUCCESS { "code" : 200, "message" : "Success" }
-FAIL { "code" : 500, "message" : "Fail" }
+FAIL { "code" : 400, "message" : error.message }
 ```
 
 ### 수정
@@ -614,11 +614,11 @@ UPDATE /api/comment/:id
 
 | Name   | Type    | Description        |
 | ------ | ------- | ------------------ |
-| status | INTEGER | 성공 200, 실패 500 |
+| status | INTEGER | 성공 200, 실패 400 |
 
 ```json=
 SUCCESS { "code" : 200, "message" : "Success" }
-FAIL { "code" : 500, "message" : "Fail" }
+FAIL { "code" : 400, "message" : error.message }
 ```
 
 ### 삭제
@@ -637,9 +637,9 @@ DELETE /api/comment/:id
 
 | Name   | Type    | Description        |
 | ------ | ------- | ------------------ |
-| status | INTEGER | 성공 200, 실패 500 |
+| status | INTEGER | 성공 200, 실패 400 |
 
 ```json=
 SUCCESS { "code" : 200, "message" : "Success" }
-FAIL { "code" : 500, "message" : "Fail" }
+FAIL { "code" : 400, "message" : error.message }
 ```
