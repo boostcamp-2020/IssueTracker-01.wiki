@@ -276,7 +276,7 @@ FAIL { "code" : 500, "message" : "Fail" }
 ##### URL
 
 ```
-UPDATE /api/label/:id
+UPDATE /api/label
 ```
 
 ##### Parameter
@@ -315,7 +315,7 @@ FAIL { "code" : 500, "message" : "Fail" }
 ##### URL
 
 ```
-DELETE /api/label/:id
+DELETE /api/label
 ```
 
 ##### Parameter
