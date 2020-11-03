@@ -1,6 +1,7 @@
 📈 **이슈 트래커** 📉
 * [HOME](https://github.com/boostcamp-2020/IssueTracker-01/wiki)
 * [프로젝트 설계](https://github.com/boostcamp-2020/IssueTracker-01/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%84%A4%EA%B3%84)
+* [API 명세](https://github.com/boostcamp-2020/IssueTracker-01/wiki/API-%EB%AA%85%EC%84%B8)
 ---
 🤞 **Rules** 🤞
 * [Ground Rule](https://github.com/boostcamp-2020/IssueTracker-01/wiki/Ground-Rule)
