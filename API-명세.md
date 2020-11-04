@@ -42,6 +42,7 @@ GET /api/user/login/github
 
 ---
 
+
 # 이슈
 
 ### 목록 조회
@@ -60,63 +61,129 @@ GET /api/issue
 
 | Name           | Type    | Description          |
 | -------------- | ------- | -------------------- |
-| issueId        | INTEGER | 이슈 아이디          |
+| issueId        | INTEGER | 이슈 번호          |
 | title          | STRING  | 이슈 제목            |
-| assigned       | STRING  | 담당자               |
-| time           | STRING  | 이슈 생성 시간       |
-| status         | BOOLEAN | 이슈 상태            |
-| milestoneTitle | STRING  | 이슈의 마일스톤 이름 |
+| User       | JSON  | 이슈 담당자               |
+| UserAuthor           | JSON  | 이슈 작성자       |
+| isOpen         | BOOLEAN | 이슈 상태            |
+| createdAt | STRING  | 이슈 생성 시간 |
+| IssueLabels | JSON | 이슈에 달려있는 레이블 |
+| MileStone | JSON | 이슈의 마일스톤 |
+| Comment | JSON | 이슈의 댓글 |
 
 ```json=
 {
     [
         {
+            "title": "이슈 제목",
             "issueId": 0,
-            "title": "이슈의 제목",
-            "assigned": "담당자",
-            "time": "2020-10-28 00:00:00",
-            "status": true,
-            "milestoneTitle": "이슈의 마일스톤 이름"
+            "createdAt": "2020-10-30T17:49:21.000Z",
+            "isOpen": 1,
+            "UserAuthor": {
+                "userId": "작성자 유저 이름",
+                "profile_url": "작성자 프로필 사진 url"
+            },
+            "User": {
+                "userId": "담당자 유저 이름",
+                "profile_url": "담당자 프로필 사진 url"
+            },
+            "IssueLabels": [
+                {
+                    "id": 0,
+                    "Label": {
+                        "labelName": "라벨이름",
+                        "color": "#000000"
+                    }
+                },
+            ],
+            "MileStone": {
+                "title": "마일스톤테스트1"
+            },
+            "Comments": [
+                {
+                    "commentId": 1,
+                    "userId": "코멘트 작성자 이름"
+                },
+            ]
         },
     ]
 }
 ```
 
-### 조회
+
+
+
+
+### 상세 조회
 
 #### REQUEST
 
 ##### URL
 
 ```
-GET /api/issue/:id
+GET /api/issue/detailIssue/:issueId
 ```
 
 #### RESPONSE
 
-###### Key
-
-| Name           | Type    | Description          |
-| -------------- | ------- | -------------------- |
-| issueId        | INTEGER | 이슈 아이디          |
-| title          | STRING  | 이슈 제목            |
-| assigned       | STRING  | 담당자               |
-| time           | STRING  | 이슈 생성 시간       |
-| status         | BOOLEAN | 이슈 상태            |
-| milestoneTitle | STRING  | 이슈의 마일스톤 이름 |
-| content        | STRING  | 이슈의 내용          |
 
 ```json=
 {
-    {
-        "issueId": 0,
-        "title": "이슈의 제목",
-        "assigned": "담당자",
-        "time": "2020-10-28 00:00:00",
-        "status": true,
-        "milestoneTitle": "이슈의 마일스톤 이름",
-        "content": "이슈의 내용"
-    }
+    "issueId": 1,
+    "title": "test",
+    "isOpen": 1,
+    "createdAt": "2020-11-03T12:39:18.000Z",
+    "User": {
+        "userId": "sangw3433",
+        "profile_url": "https://avatars2.githubusercontent.com/u/66261552?v=4"
+    },
+    "IssueLabels": [
+        {
+            "id": 1,
+            "Label": {
+                "labelName": "frontend",
+                "color": "red"
+            }
+        },
+        {
+            "id": 2,
+            "Label": {
+                "labelName": "backend",
+                "color": "blue"
+            }
+        }
+    ],
+    "MileStone": {
+        "title": "week1",
+        "Issues": [
+            {
+                "isOpen": 1
+            },
+            {
+                "isOpen": 1
+            }
+        ]
+    },
+    "Comments": [
+        {
+            "commentId": 1,
+            "content": "gooooood",
+            "createdAt": "2020-11-03T12:42:51.000Z",
+            "User": {
+                "userId": "sangw3433",
+                "profile_url": "https://avatars2.githubusercontent.com/u/66261552?v=4"
+            }
+        },
+        {
+            "commentId": 2,
+            "content": "test goooodd",
+            "createdAt": "2020-11-03T12:44:06.000Z",
+            "User": {
+                "userId": "jsangwoo",
+                "profile_url": "https://avatars3.githubusercontent.com/u/56758228?v=4"
+            }
+        }
+    ]
 }
 ```
 
@@ -134,11 +201,18 @@ POST /api/issue
 
 | Name       | Type   | Description   | Required |
 | ---------- | ------ | ------------- | :------: |
-| issueTitle | STRING | 이슈 제목     |    O     |
-| content    | STRING | 이슈 내용     |    X     |
+| title | STRING | 이슈 제목     |    O     |
 | assignees  | STRING | 이슈 담당자   |    X     |
-| label      | STRING | 이슈 레이블   |    X     |
+| label      | Array | 이슈 레이블   |    X     |
 | milestone  | STRING | 이슈 마일스톤 |    X     |
+```json=
+{
+    "title": "test2",
+    "assignees": "sangw3433",
+    "milestoneId": 2,
+    "label": ["frontend", "backend"]
+}
+```
 
 #### RESPONSE
 
@@ -153,32 +227,117 @@ SUCCESS { "code" : 200, "message" : "Success" }
 FAIL { "code" : 400, "message" : error.message }
 ```
 
-### 수정
+### 이슈 제목 수정
 
 #### REQUEST
 
 ##### URL
 
 ```
-UPDATE /api/issue
+UPDATE /api/issue/:issueId
+```
+
+##### Parameter
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | :--------: |
+| title | STRING | 변경할 제목 | O |
+```json=
+{
+    "title": "변경할 이슈 제목"
+}
+```
+
+
+#### RESPONSE
+```json=
+SUCCESS { "code" : 200, "message" : "Success" }
+FAIL { "code" : 400, "message" : error.message }
+```
+
+### 이슈 담당자 변경
+
+#### REQUEST
+
+##### URL
+
+```
+PATCH /api/issue/assignee/:issueId
+```
+
+##### Parameter
+
+| Name       | Type   | Description   | Required |
+| ---------- | ------ | ------------- | :------: |
+| userId | STRING | 해당 유저의 아이디     |    O     |
+
+```json=
+{
+    "userId": "해당 유저의 아이디"
+}
+```
+
+#### RESPONSE
+
+###### Key
+
+| Name   | Type    | Description        |
+| ------ | ------- | ------------------ |
+| status | INTEGER | 성공 200, 실패 400 |
+
+```json=
+SUCCESS { "code" : 200, "message" : "Success" }
+FAIL { "code" : 400, "message" : error.message }
+```
+
+### 이슈 마일스톤 수정
+
+#### REQUEST
+
+##### URL
+
+```
+UPDATE /api/:issueId/milestone
 ```
 
 ##### Parameter
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
+| milestoneId | INTEGER | 등록할 마일스톤의 아이디 | X |
+```json=
+{
+    "milestoneId": 0
+}
+```
 
 
 #### RESPONSE
+```json=
+SUCCESS { "code" : 200, "message" : "Success" }
+FAIL { "code" : 400, "message" : error.message }
+```
 
-### 삭제
+### 이슈의 레이블 추가
 
 #### REQUEST
 
 ##### URL
 
 ```
-DELETE /api/issue/:id
+POST /api/issue/issueLabel/:issueId
+```
+
+##### Parameter
+
+| Name       | Type   | Description   | Required |
+| ---------- | ------ | ------------- | :------: |
+| labelName | STRING | 선택한 레이블의 이름     |    O     |
+
+```json=
+{
+    "labelName": "선택한 레이블의 이름"
+}
 ```
 
 #### RESPONSE
@@ -194,8 +353,89 @@ SUCCESS { "code" : 200, "message" : "Success" }
 FAIL { "code" : 400, "message" : error.message }
 ```
 
----
+### 이슈의 레이블 삭제
 
+#### REQUEST
+
+##### URL
+
+```
+DELETE /api/issue/issueLabel/:issueId
+```
+
+##### Parameter
+
+| Name       | Type   | Description   | Required |
+| ---------- | ------ | ------------- | :------: |
+| labelName | STRING | 선택한 레이블의 이름     |    O     |
+
+```json=
+{
+    "labelName": "선택한 레이블의 이름"
+}
+```
+
+#### RESPONSE
+
+###### Key
+
+| Name   | Type    | Description        |
+| ------ | ------- | ------------------ |
+| status | INTEGER | 성공 200, 실패 400 |
+
+```json=
+SUCCESS { "code" : 200, "message" : "Success" }
+FAIL { "code" : 400, "message" : error.message }
+```
+
+### 이슈의 레이블 전체 삭제
+
+#### REQUEST
+
+##### URL
+
+```
+DELETE /api/issue/issueLabel/all/:issueId
+```
+
+#### RESPONSE
+
+###### Key
+
+| Name   | Type    | Description        |
+| ------ | ------- | ------------------ |
+| status | INTEGER | 성공 200, 실패 400 |
+
+```json=
+SUCCESS { "code" : 200, "message" : "Success" }
+FAIL { "code" : 400, "message" : error.message }
+```
+
+### 이슈의 상태(열기, 닫기) 변경
+
+#### REQUEST
+
+##### URL
+
+```
+PATCH /api/issue/status/:status/:issueId
+
+status = 1 (open)
+status = 2 (close)
+```
+
+#### RESPONSE
+
+###### Key
+
+| Name   | Type    | Description        |
+| ------ | ------- | ------------------ |
+| status | INTEGER | 성공 200, 실패 400 |
+
+```json=
+SUCCESS { "code" : 200, "message" : "Success" }
+FAIL { "code" : 400, "message" : error.message }
+```
 # 레이블
 
 ### 조회
