@@ -18,4 +18,4 @@
 📚 **회고** 📚
 * [1주차 피어세션](https://github.com/boostcamp-2020/IssueTracker-01/wiki/1%EC%A3%BC%EC%B0%A8-%ED%94%BC%EC%96%B4%EC%84%B8%EC%85%98)
 * [1주차 그룹회고](https://github.com/boostcamp-2020/IssueTracker-01/wiki/1%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EA%B3%A0)
-* [1주차(2조)피어세션]()
+* [2주차(2조)피어세션](https://github.com/boostcamp-2020/IssueTracker-01/wiki/2%EC%A3%BC%EC%B0%A8(2%EC%A1%B0)-%ED%94%BC%EC%96%B4%EC%84%B8%EC%85%98)
