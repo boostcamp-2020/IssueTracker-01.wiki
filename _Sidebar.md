@@ -10,6 +10,7 @@
 ---
 🗒 **스프린트 계획** 🗒
 * [2주차 스프린트 계획](https://github.com/boostcamp-2020/IssueTracker-01/wiki/2%EC%A3%BC%EC%B0%A8-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%EA%B3%84%ED%9A%8D)
+* [3주차 스프린트 계획](https://github.com/boostcamp-2020/IssueTracker-01/wiki/3%EC%A3%BC%EC%B0%A8-%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%EA%B3%84%ED%9A%8D)
 ---
 🙋‍♂️ **데일리 스크럼** 🙋‍♀️
 * [1주차 데일리 스크럼](https://github.com/boostcamp-2020/IssueTracker-01/wiki/1%EC%A3%BC%EC%B0%A8-%EB%8D%B0%EC%9D%BC%EB%A6%AC-%EC%8A%A4%ED%81%AC%EB%9F%BC)
