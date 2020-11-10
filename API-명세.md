@@ -454,7 +454,7 @@ GET /api/label
 
 | Name        | Type   | Description |
 | ----------- | ------ | ----------- |
-| labelName   | STRING | 레이블 이름 |
+| name| STRING | 레이블 이름 |
 | color       | STRING | 레이블 색깔 |
 | description | STRING | 레이블 설명 |
 
@@ -462,7 +462,7 @@ GET /api/label
 {
     [
         {
-            "labelName": "레이블 이름",
+            "name": "레이블 이름",
             "color": "레이블 색깔 ex.#ffffff",
             "description": "레이블 설명"
         },
@@ -484,13 +484,13 @@ POST /api/label
 
 | Name        | Type   | Description | Required |
 | ----------- | ------ | ----------- | :------: |
-| labelName   | STRING | 레이블 이름 |    O     |
+| name   | STRING | 레이블 이름 |    O     |
 | color       | STRING | 레이블 색깔 |    O     |
 | description | STRING | 레이블 설명 |    X     |
 
 ```json=
 {
-  "labelName": "레이블 이름",
+  "name": "레이블 이름",
   "color": "레이블 색깔 ex.#ffffff",
   "description": "레이블 설명"
 }
@@ -516,20 +516,22 @@ FAIL { "code" : 400, "message" : error.message }
 ##### URL
 
 ```
-UPDATE /api/label
+patch /api/label
 ```
 
 ##### Parameter
 
 | Name        | Type   | Description | Required |
 | ----------- | ------ | ----------- | :------: |
-| labelName   | STRING | 레이블 이름 |    O     |
+| newName     | STRING | 새로운 레이블 이름 |    O     |
+| curName     | STRING | 기존 레이블 이름 |    O     |
 | color       | STRING | 레이블 색깔 |    O     |
 | description | STRING | 레이블 설명 |    X     |
 
 ```json=
 {
-  "labelName": "레이블 이름",
+  "newName": "레이블 이름",
+  "curName": "레이블 이름",
   "color": "레이블 색깔 ex.#ffffff",
   "description": "레이블 설명"
 }
@@ -562,11 +564,11 @@ DELETE /api/label
 
 | Name      | Type   | Description | Required |
 | --------- | ------ | ----------- | :------: |
-| labelName | STRING | 레이블 이름 |    O     |
+| name | STRING | 레이블 이름 |    O     |
 
 ```json=
 {
-  "labelName": "레이블 이름"
+  "name": "레이블 이름"
 }
 ```
 
