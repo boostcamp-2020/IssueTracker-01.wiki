@@ -22,4 +22,5 @@
 * [1주차 그룹회고](https://github.com/boostcamp-2020/IssueTracker-01/wiki/1%EC%A3%BC%EC%B0%A8-%ED%9A%8C%EA%B3%A0)
 * [2주차(1조)피어세션](https://github.com/boostcamp-2020/IssueTracker-01/wiki/2%EC%A3%BC%EC%B0%A8-%ED%94%BC%EC%96%B4%EC%84%B8%EC%85%98)
 * [2주차(2조)피어세션](https://github.com/boostcamp-2020/IssueTracker-01/wiki/2%EC%A3%BC%EC%B0%A8(2%EC%A1%B0)-%ED%94%BC%EC%96%B4%EC%84%B8%EC%85%98)
+* [3주차(2조)피어세션[](https://github.com/boostcamp-2020/IssueTracker-01/wiki/3%EC%A3%BC%EC%B0%A8(2%EC%A1%B0)%ED%94%BC%EC%96%B4%EC%84%B8%EC%85%98)
 * [2주차 그룹 회고](https://github.com/boostcamp-2020/IssueTracker-01/wiki/2%EC%A3%BC%EC%B0%A8-%EA%B7%B8%EB%A3%B9%ED%9A%8C%EA%B3%A0)
